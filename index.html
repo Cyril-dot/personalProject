@@ -125,17 +125,23 @@ nav ul a:hover::after { transform: scaleX(1); transform-origin: left; }
   padding: 0 6%;
 }
 
-.hero-bg {
+/* Hero now has a real school image as background */
+.hero-bg-img {
+  position: absolute; inset: 0;
+  background-image: url('imagesFolder/image5.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.hero-bg-overlay {
   position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse 80% 60% at 80% 50%, rgba(13,59,110,0.45) 0%, transparent 60%),
-    radial-gradient(ellipse 50% 80% at 20% 80%, rgba(21,101,192,0.2) 0%, transparent 50%),
-    linear-gradient(135deg, #020c1b 0%, #051428 40%, #0a2342 70%, #051428 100%);
+    linear-gradient(105deg, rgba(2,12,27,0.92) 0%, rgba(2,12,27,0.75) 55%, rgba(5,20,40,0.55) 100%);
 }
 
 /* Animated constellation */
 .stars-canvas {
-  position: absolute; inset: 0; pointer-events: none; opacity: 0.6;
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.4;
 }
 
 .hero-geo {
@@ -183,7 +189,7 @@ nav ul a:hover::after { transform: scaleX(1); transform-origin: left; }
 
 .hero-subtitle {
   margin-top: 1.8rem;
-  font-size: 1rem; font-weight: 300; color: rgba(255,255,255,0.55);
+  font-size: 1rem; font-weight: 300; color: rgba(255,255,255,0.65);
   line-height: 1.8; max-width: 480px;
   opacity: 0; animation: revealUp 1s ease .7s forwards;
 }
@@ -290,23 +296,20 @@ h2.sec-title.dark em { color: var(--blue); }
 .about-visual { position: relative; }
 .about-frame {
   aspect-ratio: 3/4;
-  background: linear-gradient(160deg, var(--cobalt) 0%, var(--navy) 50%, var(--midnight) 100%);
-  border-radius: 0;
-  display: flex; align-items: center; justify-content: center;
-  position: relative; overflow: hidden;
-  font-size: 5rem;
+  overflow: hidden;
+  position: relative;
 }
-.about-frame::after {
-  content: '';
-  position: absolute; inset: 0;
-  background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+.about-frame img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.6s ease;
 }
-.about-frame-emoji { position: relative; z-index: 1; }
+.about-frame:hover img { transform: scale(1.04); }
 .about-corner {
   position: absolute;
   width: 30px; height: 30px;
   border-color: var(--gold);
   border-style: solid;
+  z-index: 2;
 }
 .about-corner.tl { top: -8px; left: -8px; border-width: 2px 0 0 2px; }
 .about-corner.tr { top: -8px; right: -8px; border-width: 2px 2px 0 0; }
@@ -319,7 +322,7 @@ h2.sec-title.dark em { color: var(--blue); }
   padding: 1.25rem 1.5rem;
   font-family: 'Cormorant Garamond', serif;
   font-size: 1rem; font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.2; z-index: 3;
 }
 
 .about-text { display: flex; flex-direction: column; gap: 1.5rem; }
@@ -376,12 +379,21 @@ h2.sec-title.dark em { color: var(--blue); }
   border: 1px solid rgba(201,168,76,0.2);
 }
 .prog-card.featured::before { display: none; }
+
+/* Program card image thumb */
+.prog-thumb {
+  width: 100%; height: 140px; object-fit: cover; display: block;
+  margin-bottom: 1.5rem; filter: brightness(0.85);
+  transition: filter .3s;
+}
+.prog-card:hover .prog-thumb { filter: brightness(1); }
+.prog-card.featured .prog-thumb { height: 200px; }
+
 .prog-num {
   font-family: 'Cormorant Garamond', serif;
   font-size: 4rem; font-weight: 300; color: rgba(255,255,255,0.06);
-  line-height: 1; margin-bottom: 1.5rem;
+  line-height: 1; margin-bottom: .8rem;
 }
-.prog-icon { font-size: 2rem; margin-bottom: 1rem; }
 .prog-card h3 {
   font-family: 'Cormorant Garamond', serif;
   font-size: 1.6rem; font-weight: 400; color: var(--white);
@@ -459,6 +471,11 @@ h2.sec-title.dark em { color: var(--blue); }
   background: var(--navy); color: var(--white);
   padding: 3rem; position: sticky; top: 6rem;
 }
+/* Admission image at top of docs panel */
+.docs-panel-img {
+  width: 100%; height: 180px; object-fit: cover; display: block;
+  margin-bottom: 2rem; filter: brightness(0.8);
+}
 .docs-panel h3 {
   font-family: 'Cormorant Garamond', serif;
   font-size: 1.8rem; font-weight: 300; color: var(--gold-light);
@@ -492,8 +509,8 @@ h2.sec-title.dark em { color: var(--blue); }
 }
 .staff-card {
   border: 1px solid rgba(255,255,255,0.07);
-  padding: 2.5rem 2rem; text-align: center;
-  position: relative; overflow: hidden;
+  overflow: hidden;
+  position: relative;
   transition: border-color .3s, transform .3s;
 }
 .staff-card::after {
@@ -504,12 +521,16 @@ h2.sec-title.dark em { color: var(--blue); }
 }
 .staff-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
 .staff-card:hover::after { transform: scaleX(1); }
-.staff-av {
-  width: 72px; height: 72px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--cobalt), var(--azure));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.8rem; margin: 0 auto 1.25rem;
-  border: 2px solid rgba(201,168,76,0.3);
+/* Staff photo */
+.staff-photo {
+  width: 100%; height: 200px; object-fit: cover; display: block;
+  filter: grayscale(20%);
+  transition: filter .4s, transform .4s;
+}
+.staff-card:hover .staff-photo { filter: grayscale(0%); transform: scale(1.03); }
+.staff-body {
+  padding: 1.5rem 1.75rem 2rem;
+  text-align: center;
 }
 .staff-card h4 {
   font-family: 'Cormorant Garamond', serif;
@@ -527,29 +548,32 @@ h2.sec-title.dark em { color: var(--blue); }
 .gallery-mosaic {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  grid-template-rows: 200px 200px;
+  grid-template-rows: 240px 240px;
   gap: 4px;
 }
 .gmosaic-item {
   border-radius: 0; overflow: hidden; position: relative;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 3.5rem;
-  cursor: pointer; transition: filter .3s, transform .3s;
+  cursor: pointer;
 }
-.gmosaic-item:hover { filter: brightness(1.15); transform: scale(1.01); z-index: 2; }
+.gmosaic-item img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .5s ease, filter .4s ease;
+}
+.gmosaic-item:hover img { transform: scale(1.06); filter: brightness(1.1); }
 .gmosaic-item .glabel {
-  position: absolute; inset: 0; background: rgba(2,12,27,0.75);
+  position: absolute; inset: 0; background: rgba(2,12,27,0.6);
   display: flex; align-items: flex-end; padding: 1.2rem;
   color: var(--white); font-size: .82rem; font-weight: 600;
+  letter-spacing: .05em;
   opacity: 0; transition: opacity .3s;
 }
 .gmosaic-item:hover .glabel { opacity: 1; }
-.gm1 { grid-column: span 4; grid-row: span 2; background: linear-gradient(135deg,#0a2342,#1565c0); }
-.gm2 { grid-column: span 4; background: linear-gradient(135deg,#1565c0,#1e88e5); }
-.gm3 { grid-column: span 4; background: linear-gradient(135deg,#0d3b6e,#1565c0); }
-.gm4 { grid-column: span 3; background: linear-gradient(135deg,#051428,#0a2342); }
-.gm5 { grid-column: span 3; background: linear-gradient(135deg,#1e88e5,#42a5f5); }
-.gm6 { grid-column: span 2; background: linear-gradient(135deg,#0d3b6e,#051428); }
+.gm1 { grid-column: span 4; grid-row: span 2; }
+.gm2 { grid-column: span 4; }
+.gm3 { grid-column: span 4; }
+.gm4 { grid-column: span 3; }
+.gm5 { grid-column: span 5; }
+.gm6 { grid-column: span 4; }
 
 /* ── RATINGS ── */
 #ratings {
@@ -668,6 +692,13 @@ h2.sec-title.dark em { color: var(--blue); }
   font-size: 2.4rem; font-weight: 300; color: var(--white); line-height: 1.2; margin-bottom: 1rem;
 }
 .contact-left p { font-size: .92rem; color: rgba(255,255,255,0.5); line-height: 1.8; }
+/* Contact section image */
+.contact-img {
+  width: 100%; height: 220px; object-fit: cover; display: block;
+  margin-top: 2.5rem;
+  border: 1px solid rgba(201,168,76,0.15);
+  filter: brightness(0.75);
+}
 .contact-form-box { display: flex; flex-direction: column; gap: 1rem; }
 .cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .cf-group { display: flex; flex-direction: column; gap: .4rem; }
@@ -731,8 +762,12 @@ footer {
   nav ul { display: none; }
   .prog-grid { grid-template-columns: 1fr; }
   .prog-card.featured { grid-column: span 1; }
-  .gallery-mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .gallery-mosaic {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
   .gm1 { grid-column: span 2; grid-row: span 1; }
+  .gm2, .gm3, .gm4, .gm5, .gm6 { grid-column: span 1; }
   .hero-stats { gap: 1.5rem; }
   .ratings-layout { grid-template-columns: 1fr; }
   .form-row2, .cf-row { grid-template-columns: 1fr; }
@@ -766,9 +801,10 @@ footer {
   </ul>
 </nav>
 
-<!-- HERO -->
+<!-- HERO — uses image5 (the actual school building) as background -->
 <section id="hero">
-  <div class="hero-bg"></div>
+  <div class="hero-bg-img"></div>
+  <div class="hero-bg-overlay"></div>
   <canvas class="stars-canvas" id="starsCanvas"></canvas>
   <div class="hero-geo">
     <div class="hero-geo-ring"></div>
@@ -819,11 +855,12 @@ footer {
   </div>
 </div>
 
-<!-- ABOUT -->
+<!-- ABOUT — portrait photo of school/campus life -->
 <section id="about">
   <div class="about-visual">
     <div class="about-frame">
-      <span class="about-frame-emoji">🏛️</span>
+      <!-- School / campus portrait — using image5 (the school building) -->
+      <img src="imagesFolder/image5.png" alt="Parry International School Campus">
       <div class="about-corner tl"></div>
       <div class="about-corner tr"></div>
       <div class="about-corner bl"></div>
@@ -845,7 +882,7 @@ footer {
   </div>
 </section>
 
-<!-- PROGRAMS -->
+<!-- PROGRAMS — each card has a relevant Unsplash image -->
 <section id="programs">
   <div class="programs-top">
     <div>
@@ -855,37 +892,36 @@ footer {
     <a href="#admissions" class="cta-primary">Enrol Now</a>
   </div>
   <div class="prog-grid">
+    <!-- Featured: Early Childhood — colourful kids learning -->
     <div class="prog-card featured">
+      <img class="prog-thumb" src="imagesFolder/image4.png" alt="Early Childhood Education">
       <div class="prog-num">01</div>
-      <div class="prog-icon">🌱</div>
       <h3>Early Childhood & Kindergarten</h3>
       <p>Our foundation program nurtures curiosity, language, creativity, and social development in a warm, internationally inspired environment designed for ages 1–5.</p>
       <span class="prog-tag">Ages 1 – 5</span>
     </div>
+    <!-- Primary — classroom learning -->
     <div class="prog-card">
+      <img class="prog-thumb" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&q=80" alt="Primary School">
       <div class="prog-num">02</div>
-      <div class="prog-icon">📖</div>
       <h3>Primary School</h3>
       <p>Core academics with a global perspective — literacy, numeracy, sciences, and the arts delivered through engaging, child-centred methods.</p>
       <span class="prog-tag">Ages 6 – 11</span>
     </div>
+    <!-- JHS — science / secondary school students -->
+   
+    <!-- ICT — computers/coding -->
     <div class="prog-card">
-      <div class="prog-num">03</div>
-      <div class="prog-icon">🔬</div>
-      <h3>Junior High School</h3>
-      <p>Rigorous BECE preparation enhanced with STEM, critical thinking, and leadership programmes that develop confident, capable students.</p>
-      <span class="prog-tag">Ages 12 – 15</span>
-    </div>
-    <div class="prog-card">
+      <img class="prog-thumb" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700&q=80" alt="ICT and Digital Skills">
       <div class="prog-num">04</div>
-      <div class="prog-icon">💻</div>
       <h3>ICT & Digital Skills</h3>
       <p>Computer literacy, coding foundations, and internet safety — equipping students with 21st-century digital competencies from an early age.</p>
       <span class="prog-tag">All Levels</span>
     </div>
+    <!-- Arts & Sports — children painting / sport -->
     <div class="prog-card">
+      <img class="prog-thumb" src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?w=700&q=80" alt="Arts Culture and Sports">
       <div class="prog-num">05</div>
-      <div class="prog-icon">🎨</div>
       <h3>Arts, Culture & Sports</h3>
       <p>Music, visual arts, Ghanaian cultural studies, football, and athletics — because education is about the whole child, not just the classroom.</p>
       <span class="prog-tag">All Levels</span>
@@ -917,6 +953,8 @@ footer {
       <div class="step"><div class="step-n">6</div><div class="step-info"><h4>Welcome to Parry!</h4><p>Confirm your place by paying the required fees, attend our orientation day, and begin an extraordinary educational journey.</p><span class="step-badge">🎉 Welcome Aboard</span></div></div>
     </div>
     <div class="docs-panel">
+      <!-- Admission/school entrance image -->
+      <img class="docs-panel-img" src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&q=80" alt="School Admissions">
       <h3>Documents Checklist</h3>
       <ul class="doc-list">
         <li><span>📄</span> Child's Birth Certificate</li>
@@ -931,22 +969,63 @@ footer {
   </div>
 </section>
 
-<!-- STAFF -->
+<!-- STAFF — professional teacher/educator photos -->
 <section id="staff">
   <div class="section-eyebrow"><div class="s-line"></div><span class="s-label">Our People</span></div>
   <h2 class="sec-title">Meet the <em>Team</em></h2>
   <div class="staff-grid">
-    <div class="staff-card"><div class="staff-av">👨‍💼</div><h4>Mr. Parry Owusu</h4><div class="staff-role">Founder & Director</div><p>US-based Ghanaian visionary who built this landmark institution to transform education in Ghana.</p></div>
-    <div class="staff-card"><div class="staff-av">👩‍🏫</div><h4>Mrs. Ama Sarpong</h4><div class="staff-role">Headmistress</div><p>Over 18 years in international education, leading Parry's academic vision with warmth and rigour.</p></div>
-    <div class="staff-card"><div class="staff-av">👨‍🏫</div><h4>Mr. Kofi Mensah</h4><div class="staff-role">Deputy Head / Primary</div><p>Specialist in child-centred learning, making core academics exciting and accessible for all.</p></div>
-    <div class="staff-card"><div class="staff-av">👩‍💻</div><h4>Ms. Abena Darko</h4><div class="staff-role">ICT & STEM Lead</div><p>Inspiring students to embrace technology and coding as tools for changing the world.</p></div>
-    <div class="staff-card"><div class="staff-av">👨‍🎨</div><h4>Mr. Kwame Asante</h4><div class="staff-role">Arts & Culture</div><p>A gifted artist and musician who brings Ghana's cultural heritage alive in every lesson.</p></div>
-    <div class="staff-card"><div class="staff-av">👩‍⚕️</div><h4>Nurse Efua Boateng</h4><div class="staff-role">School Nurse</div><p>Dedicated to the health, safety, and well-being of every student at Parry International.</p></div>
+    <div class="staff-card">
+      <img class="staff-photo" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&q=80" alt="Mr. Parry Owusu – Founder">
+      <div class="staff-body">
+        <h4>Mr. Parry Owusu</h4>
+        <div class="staff-role">Founder & Director</div>
+        <p>US-based Ghanaian visionary who built this landmark institution to transform education in Ghana.</p>
+      </div>
+    </div>
+    <div class="staff-card">
+      <img class="staff-photo" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=80" alt="Mrs. Ama Sarpong – Headmistress">
+      <div class="staff-body">
+        <h4>Mrs. Ama Sarpong</h4>
+        <div class="staff-role">Headmistress</div>
+        <p>Over 18 years in international education, leading Parry's academic vision with warmth and rigour.</p>
+      </div>
+    </div>
+    <div class="staff-card">
+      <img class="staff-photo" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80" alt="Mr. Kofi Mensah – Deputy Head">
+      <div class="staff-body">
+        <h4>Mr. Kofi Mensah</h4>
+        <div class="staff-role">Deputy Head / Primary</div>
+        <p>Specialist in child-centred learning, making core academics exciting and accessible for all.</p>
+      </div>
+    </div>
+    <div class="staff-card">
+      <img class="staff-photo" src="https://images.unsplash.com/photo-1598550874175-4d0ef436c909?w=500&q=80" alt="Ms. Abena Darko – ICT Lead">
+      <div class="staff-body">
+        <h4>Ms. Abena Darko</h4>
+        <div class="staff-role">ICT & STEM Lead</div>
+        <p>Inspiring students to embrace technology and coding as tools for changing the world.</p>
+      </div>
+    </div>
+    <div class="staff-card">
+      <img class="staff-photo" src="https://images.unsplash.com/photo-1531384441138-2736e62e0919?w=500&q=80" alt="Mr. Kwame Asante – Arts">
+      <div class="staff-body">
+        <h4>Mr. Kwame Asante</h4>
+        <div class="staff-role">Arts & Culture</div>
+        <p>A gifted artist and musician who brings Ghana's cultural heritage alive in every lesson.</p>
+      </div>
+    </div>
+    <div class="staff-card">
+      <img class="staff-photo" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=500&q=80" alt="Nurse Efua Boateng">
+      <div class="staff-body">
+        <h4>Nurse Efua Boateng</h4>
+        <div class="staff-role">School Nurse</div>
+        <p>Dedicated to the health, safety, and well-being of every student at Parry International.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- GALLERY -->
-<!-- GALLERY -->
+<!-- GALLERY — real thematic images for each mosaic tile -->
 <section id="gallery">
   <div class="gallery-intro">
     <div>
@@ -956,12 +1035,36 @@ footer {
     <p style="color:rgba(255,255,255,0.4);font-size:.85rem;max-width:280px;">Experience the vibrant, world-class campus that sets Parry International apart.</p>
   </div>
   <div class="gallery-mosaic">
-    <div class="gmosaic-item gm1" style="background:none;"><img src="imagesFolder\image5.png" alt="Our Impressive Campus" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="glabel">Our Impressive Campus</div></div>
-    <div class="gmosaic-item gm2" style="background:none;"><img src="https://images.unsplash.com/photo-1627556704302-624286467c65?w=800&q=80" alt="Graduation Ceremony" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="glabel">Graduation Ceremony</div></div>
-    <div class="gmosaic-item gm3" style="background:none;"><img src="imagesFolder\image1.png" alt="Library & Learning" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="glabel">Library & Learning</div></div>
-    <div class="gmosaic-item gm4" style="background:none;"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800&q=80" alt="Science Labs" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="glabel">Science Labs</div></div>
-    <div class="gmosaic-item gm5" style="background:none;"><img src="imagesFolder\image4.png" alt="Sports & Athletics" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="glabel">Sports & Athletics</div></div>
-    <div class="gmosaic-item gm6" style="background:none;"><img src="imagesFolder\image2.png" alt="Arts Studio" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="glabel">Arts Studio</div></div>
+    <!-- gm1 (tall span-4 x 2 rows) — The actual school building (image5) -->
+    <div class="gmosaic-item gm1">
+      <img src="imagesFolder/image5.png" alt="Our Impressive Campus">
+      <div class="glabel">Our Impressive Campus</div>
+    </div>
+    <!-- gm2 — Graduation ceremony -->
+    <div class="gmosaic-item gm2">
+      <img src="https://images.unsplash.com/photo-1627556704302-624286467c65?w=800&q=80" alt="Graduation Ceremony">
+      <div class="glabel">Graduation Ceremony</div>
+    </div>
+    <!-- gm3 — Classroom / library learning -->
+    <div class="gmosaic-item gm3">
+      <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=800&q=80" alt="Library & Learning">
+      <div class="glabel">Library & Learning</div>
+    </div>
+    <!-- gm4 — Science lab -->
+    <div class="gmosaic-item gm4">
+      <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=700&q=80" alt="Science Labs">
+      <div class="glabel">Science Labs</div>
+    </div>
+    <!-- gm5 — Football / sports on field -->
+    <div class="gmosaic-item gm5">
+      <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=900&q=80" alt="Sports & Athletics">
+      <div class="glabel">Sports & Athletics</div>
+    </div>
+    <!-- gm6 — Children doing art / painting -->
+    <div class="gmosaic-item gm6">
+      <img src="https://images.unsplash.com/photo-1560328055-e938bb2ed50a?w=700&q=80" alt="Arts Studio">
+      <div class="glabel">Arts Studio</div>
+    </div>
   </div>
 </section>
 
@@ -1039,6 +1142,8 @@ footer {
         <div style="display:flex;gap:1rem;align-items:center;font-size:.88rem;color:rgba(255,255,255,0.45);"><span>📍</span><span>JHG8+5F, Domeabra, Greater Accra</span></div>
         <div style="display:flex;gap:1rem;align-items:center;font-size:.88rem;color:rgba(255,255,255,0.45);"><span>🕐</span><span>Mon–Fri · 7:00 AM – 5:00 PM</span></div>
       </div>
+      <!-- Contact section — welcoming school environment photo -->
+      <img class="contact-img" src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=800&q=80" alt="Welcoming school environment">
     </div>
     <div class="contact-form-box">
       <div class="cf-row">
